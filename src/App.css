@@ -360,3 +360,26 @@ section {
   border-radius: inherit;
   animation: pulse-ring 2s ease-out infinite;
 }
+
+/* Keep keyboard navigation visible against the warm background. */
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+
+/* Respect visitors who prefer less motion, including scroll and reveal effects. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .animate-on-scroll {
+    opacity: 1;
+    transform: none;
+  }
+}
